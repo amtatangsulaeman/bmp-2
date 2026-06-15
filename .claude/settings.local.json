@@ -11,7 +11,11 @@
       "Bash(curl -s -o /dev/null -w \"home: %{http_code}\\\\n\" \"localhost:3000/_next/image?url=https%3A%2F%2Fimages.unsplash.com%2Fphoto-1610552050890-fe99536c2615%3Fauto%3Dformat%26fit%3Dcrop%26w%3D2000%26q%3D80&w=1080&q=75\")",
       "Bash(python3 -c \"from PIL import Image; im=Image.open\\('public/logo/black_logo.png'\\); print\\('size:', im.size\\)\")",
       "Bash(sips -g pixelWidth -g pixelHeight public/logo/black_logo.png)",
-      "Bash(npx next *)"
+      "Bash(npx next *)",
+      "Bash(git commit *)",
+      "Bash(xargs -I{} du -m \"{}\")",
+      "Bash(awk '$1>50{print}')",
+      "Bash(git push *)"
     ],
     "additionalDirectories": [
       "/tmp"
