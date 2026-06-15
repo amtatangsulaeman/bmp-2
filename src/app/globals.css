@@ -1,0 +1,29 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --background: #f7f7f7;
+  --foreground: #1a1a1a;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+/* Prevent flash of un-animated content for GSAP-controlled elements */
+.gsap-fade {
+  opacity: 0;
+}
+
+::selection {
+  background: #1a1a1a;
+  color: #f7f7f7;
+}
