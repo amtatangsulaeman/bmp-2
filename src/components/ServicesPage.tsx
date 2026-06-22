@@ -6,6 +6,7 @@ import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useIsomorphicLayoutEffect } from "@/lib/useIsomorphicLayoutEffect";
 import { permits } from "@/lib/company";
 import Services from "@/components/Services";
+import { FlowPattern } from "@/components/FlowPattern";
 
 export default function ServicesPage() {
   const ref = useRef<HTMLElement>(null);
@@ -31,14 +32,27 @@ export default function ServicesPage() {
   }, []);
 
   return (
-    <section ref={ref} className="min-h-screen bg-off-white text-ink">
+    <section ref={ref} className="relative min-h-screen bg-off-white text-ink">
+      {/* Brand gradient + flowing-line accent behind the hero */}
+      <div className="bmp-grad-corner bmp-fade-y-soft pointer-events-none absolute inset-x-0 top-0 h-screen" />
+      <FlowPattern
+        variant="blue"
+        opacity={0.32}
+        className="bmp-fade-tr absolute right-0 top-0 h-[520px] w-[58%] md:h-[640px] md:w-[46%]"
+      />
+
       {/* Hero */}
-      <div className="mx-auto max-w-[1600px] px-6 pt-40 md:px-12 md:pt-52">
+      <div className="relative mx-auto max-w-[1600px] px-6 pt-40 md:px-12 md:pt-52">
         <span className="page-sub text-xs uppercase tracking-[0.2em] text-haven-blue">
           Layanan
         </span>
         <h1 className="mt-6 font-display text-[2.75rem] font-medium leading-[1.08] tracking-tightest text-ink sm:text-6xl md:text-7xl lg:text-[6rem]">
-          {["Layanan terintegrasi", "rantai pasok batubara."].map((line, i) => (
+          {[
+            <>Layanan terintegrasi</>,
+            <>
+              rantai pasok <span className="italic text-bmp-red">batubara</span>.
+            </>,
+          ].map((line, i) => (
             <span key={i} className="block overflow-hidden pb-[0.08em]">
               <span className="page-line-inner block">{line}</span>
             </span>
@@ -51,10 +65,12 @@ export default function ServicesPage() {
         <Services />
       </div>
 
-      {/* Permits & legality */}
-      <div className="permits mx-auto max-w-[1600px] px-6 pb-32 md:px-12 md:pb-48">
+      {/* Permits & legality — on a soft coloured band */}
+      <div className="relative">
+        <div className="bmp-grad-warm pointer-events-none absolute inset-0" />
+        <div className="permits relative mx-auto max-w-[1600px] px-6 pb-32 pt-24 md:px-12 md:pb-48 md:pt-32">
         <h2 className="font-display text-2xl font-medium tracking-tight md:text-4xl">
-          Perizinan &amp; Legalitas
+          Perizinan &amp; <span className="italic text-bmp-red">Legalitas</span>
         </h2>
         <div className="mt-12 border-t border-black/10">
           {permits.map((p) => (
@@ -74,6 +90,7 @@ export default function ServicesPage() {
               </span>
             </div>
           ))}
+        </div>
         </div>
       </div>
     </section>

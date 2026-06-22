@@ -22,22 +22,18 @@ export default function Header() {
   const openRef = useRef(open);
   openRef.current = open;
 
-  // Springy width grow on hover (disabled while the menu is open).
+  // Springy width grow on hover. Driven by the `.menu-pill-grow` CSS rule
+  // (max-width transition + :hover) so it works even if GSAP is unavailable.
+  // We deliberately avoid writing an inline max-width here, because an inline
+  // style would override the CSS :hover rule and re-introduce the dependency
+  // on GSAP. These handlers only ensure no stale inline width lingers.
   const handleMenuEnter = () => {
     if (open || !menuWrapRef.current) return;
-    gsap.to(menuWrapRef.current, {
-      maxWidth: 520,
-      duration: 0.7,
-      ease: "elastic.out(1, 0.45)",
-    });
+    gsap.set(menuWrapRef.current, { clearProps: "maxWidth" });
   };
   const handleMenuLeave = () => {
     if (!menuWrapRef.current) return;
-    gsap.to(menuWrapRef.current, {
-      maxWidth: 460,
-      duration: 0.6,
-      ease: "elastic.out(1, 0.55)",
-    });
+    gsap.set(menuWrapRef.current, { clearProps: "maxWidth" });
   };
 
   useIsomorphicLayoutEffect(() => {
@@ -136,6 +132,11 @@ export default function Header() {
           0.12
         );
     } else {
+      // Drop any inline max-width left on the pill so the CSS :hover grow
+      // (.menu-pill-grow) takes over again once the menu is closed.
+      if (menuWrapRef.current) {
+        gsap.set(menuWrapRef.current, { clearProps: "maxWidth" });
+      }
       gsap.to(panel, {
         height: 0,
         opacity: 0,
@@ -159,7 +160,7 @@ export default function Header() {
           aria-label="PT Bintang Meranti Persada"
         >
           <Image
-            src="/logo/black_logo.png"
+            src="/logo/logo-main.png"
             alt="PT Bintang Meranti Persada"
             width={2456}
             height={439}
@@ -171,7 +172,8 @@ export default function Header() {
         {/* Center menu pill + dropdown */}
         <div
           ref={menuWrapRef}
-          className="header-item relative w-full max-w-[460px]"
+          data-menu-open={open}
+          className="menu-pill-grow header-item relative w-full max-w-[460px]"
           onMouseEnter={handleMenuEnter}
           onMouseLeave={handleMenuLeave}
         >

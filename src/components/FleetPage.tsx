@@ -6,6 +6,7 @@ import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useIsomorphicLayoutEffect } from "@/lib/useIsomorphicLayoutEffect";
 import { fleet, kpcContext } from "@/lib/company";
+import { FlowPattern } from "@/components/FlowPattern";
 
 export default function FleetPage() {
   const ref = useRef<HTMLElement>(null);
@@ -33,14 +34,29 @@ export default function FleetPage() {
   }, []);
 
   return (
-    <section ref={ref} className="min-h-screen bg-off-white text-ink">
+    <section ref={ref} className="relative min-h-screen bg-off-white text-ink">
+      {/* Brand gradient + flowing-line accent behind the hero */}
+      <div className="bmp-grad-corner bmp-fade-y-soft pointer-events-none absolute inset-x-0 top-0 h-screen" />
+      <FlowPattern
+        variant="blue"
+        opacity={0.32}
+        className="bmp-fade-tr absolute right-0 top-0 h-[520px] w-[58%] md:h-[640px] md:w-[46%]"
+      />
+
       {/* Hero */}
-      <div className="mx-auto max-w-[1600px] px-6 pt-40 md:px-12 md:pt-52">
+      <div className="relative mx-auto max-w-[1600px] px-6 pt-40 md:px-12 md:pt-52">
         <span className="page-sub text-xs uppercase tracking-[0.2em] text-haven-blue">
           Armada
         </span>
         <h1 className="mt-6 font-display text-[2.75rem] font-medium leading-[1.08] tracking-tightest text-ink sm:text-6xl md:text-7xl lg:text-[6rem]">
-          {["Dua unit Floating", "Crane, penuh aktif."].map((line, i) => (
+          {[
+            <>
+              Dua unit <span className="italic text-bmp-red">Floating</span>
+            </>,
+            <>
+              <span className="italic text-bmp-red">Crane</span>, penuh aktif.
+            </>,
+          ].map((line, i) => (
             <span key={i} className="block overflow-hidden pb-[0.08em]">
               <span className="page-line-inner block">{line}</span>
             </span>
@@ -104,7 +120,7 @@ export default function FleetPage() {
       <div className="reveal-block mx-auto mt-32 max-w-[1600px] px-6 pb-32 md:mt-48 md:px-12 md:pb-48">
         <div className="reveal grid grid-cols-1 gap-12 md:grid-cols-12 md:gap-8">
           <h2 className="col-span-1 font-display text-2xl font-medium leading-snug tracking-tight md:col-span-5 md:text-4xl">
-            Konteks operasional — Kawasan KPC.
+            Konteks operasional — Kawasan <span className="italic text-bmp-red">KPC</span>.
           </h2>
           <div className="col-span-1 md:col-span-6 md:col-start-7">
             <p className="text-base leading-relaxed text-ink-soft md:text-lg">

@@ -23,7 +23,154 @@ body {
   opacity: 0;
 }
 
+/* CSS fallback for the header "Menu" pill grow-on-hover. GSAP normally drives
+   this by writing an inline max-width; when GSAP doesn't run (or is blocked),
+   this rule keeps the springy widen working. data-menu-open guards it off
+   while the menu is open. */
+.menu-pill-grow {
+  transition: max-width 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+}
+@media (hover: hover) {
+  .menu-pill-grow:not([data-menu-open="true"]):hover {
+    max-width: 520px;
+  }
+}
+
 ::selection {
   background: #1a1a1a;
   color: #f7f7f7;
+}
+
+/* ------------------------------------------------------------------ */
+/* Decorative-pattern edge masks                                       */
+/* ------------------------------------------------------------------ */
+
+/* Fade a pattern layer toward its edges (radial) so it dissolves softly. */
+.bmp-fade-radial {
+  -webkit-mask-image: radial-gradient(
+    ellipse 75% 75% at 50% 50%,
+    #000 30%,
+    transparent 80%
+  );
+  mask-image: radial-gradient(
+    ellipse 75% 75% at 50% 50%,
+    #000 30%,
+    transparent 80%
+  );
+}
+
+/* Top/bottom fade for full-bleed bands. */
+.bmp-fade-y {
+  -webkit-mask-image: linear-gradient(
+    to bottom,
+    transparent,
+    #000 25%,
+    #000 75%,
+    transparent
+  );
+  mask-image: linear-gradient(
+    to bottom,
+    transparent,
+    #000 25%,
+    #000 75%,
+    transparent
+  );
+}
+
+/* Bottom-only soft fade — dissolves a layer toward its lower edge so it
+   never ends in a visible horizontal line. */
+.bmp-fade-y-soft {
+  -webkit-mask-image: linear-gradient(to bottom, #000 35%, transparent 100%);
+  mask-image: linear-gradient(to bottom, #000 35%, transparent 100%);
+}
+
+/* Radial fade anchored at the top-right corner — the pattern is solid near
+   that corner and dissolves to transparent in every direction, so no edge of
+   the layer box ever shows a straight cut. Use for corner accents. */
+.bmp-fade-tr {
+  -webkit-mask-image: radial-gradient(
+    120% 120% at 100% 0%,
+    #000 0%,
+    rgba(0, 0, 0, 0.5) 35%,
+    transparent 68%
+  );
+  mask-image: radial-gradient(
+    120% 120% at 100% 0%,
+    #000 0%,
+    rgba(0, 0, 0, 0.5) 35%,
+    transparent 68%
+  );
+}
+
+/* ------------------------------------------------------------------ */
+/* Section background gradients                                        */
+/* ------------------------------------------------------------------ */
+
+/* Radial brand wash for plain sections. Soft blue + gold blobs that fade
+   fully to transparent — no hard edges, so the layer is seamless no matter
+   where it ends. Use over a `relative` section with `absolute inset-0`. */
+.bmp-grad-corner {
+  background-image:
+    radial-gradient(
+      60% 55% at 12% 8%,
+      rgba(33, 94, 184, 0.2) 0%,
+      rgba(33, 94, 184, 0) 70%
+    ),
+    radial-gradient(
+      55% 50% at 92% 22%,
+      rgba(196, 154, 74, 0.16) 0%,
+      rgba(196, 154, 74, 0) 70%
+    );
+}
+
+/* Dark-section wash — a soft blue glow over an ink background, fading to
+   transparent. Use on a `bg-ink` section under light (cream) content. */
+.bmp-grad-dark {
+  background-image:
+    radial-gradient(
+      70% 60% at 85% 0%,
+      rgba(33, 94, 184, 0.5) 0%,
+      rgba(33, 94, 184, 0) 60%
+    ),
+    radial-gradient(
+      60% 55% at 0% 100%,
+      rgba(196, 154, 74, 0.14) 0%,
+      rgba(196, 154, 74, 0) 65%
+    );
+}
+
+/* Stronger radial wash for otherwise-plain white sections on inner pages —
+   a single soft brand blob, fully fading to transparent. */
+.bmp-grad-light {
+  background-image: radial-gradient(
+    70% 60% at 50% 0%,
+    rgba(33, 94, 184, 0.18) 0%,
+    rgba(33, 94, 184, 0.06) 40%,
+    rgba(33, 94, 184, 0) 75%
+  );
+}
+
+/* Warm/cool radial blend for variety on some inner sections. */
+.bmp-grad-warm {
+  background-image:
+    radial-gradient(
+      55% 50% at 85% 90%,
+      rgba(196, 154, 74, 0.18) 0%,
+      rgba(196, 154, 74, 0) 70%
+    ),
+    radial-gradient(
+      55% 50% at 10% 15%,
+      rgba(33, 94, 184, 0.16) 0%,
+      rgba(33, 94, 184, 0) 70%
+    );
+}
+
+/* Deepening gradient for blue blocks so they read with more depth. */
+.bmp-grad-blue {
+  background-image: linear-gradient(
+    160deg,
+    #2a6bc9 0%,
+    #215eb8 45%,
+    #1b4f9c 100%
+  );
 }

@@ -5,6 +5,7 @@ import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useIsomorphicLayoutEffect } from "@/lib/useIsomorphicLayoutEffect";
 import { company } from "@/lib/company";
+import { FlowPattern } from "@/components/FlowPattern";
 
 const credentials = [
   { title: "Izin Usaha Jasa Pertambangan (IUJP)", year: "Aktif" },
@@ -61,11 +62,24 @@ export default function Contact() {
   };
 
   return (
-    <section ref={sectionRef} className="min-h-screen bg-off-white text-ink">
+    <section ref={sectionRef} className="relative min-h-screen bg-off-white text-ink">
+      {/* Brand gradient + flowing-line accent behind the hero */}
+      <div className="bmp-grad-corner bmp-fade-y-soft pointer-events-none absolute inset-x-0 top-0 h-screen" />
+      <FlowPattern
+        variant="blue"
+        opacity={0.32}
+        className="bmp-fade-tr absolute right-0 top-0 h-[520px] w-[58%] md:h-[640px] md:w-[46%]"
+      />
+
       {/* Hero */}
-      <div className="mx-auto max-w-[1600px] px-6 pt-40 md:px-12 md:pt-52">
+      <div className="relative mx-auto max-w-[1600px] px-6 pt-40 md:px-12 md:pt-52">
         <h1 className="font-display text-[2.75rem] font-medium leading-[1.08] tracking-tightest text-ink sm:text-6xl md:text-7xl lg:text-[6.5rem]">
-          {["Mari wujudkan", "rencana Anda."].map((line, i) => (
+          {[
+            <>Mari wujudkan</>,
+            <>
+              <span className="italic text-bmp-red">rencana Anda</span>.
+            </>,
+          ].map((line, i) => (
             <span key={i} className="block overflow-hidden pb-[0.08em]">
               <span className="contact-line-inner block">{line}</span>
             </span>
@@ -79,7 +93,7 @@ export default function Contact() {
       </div>
 
       {/* Body */}
-      <div className="contact-body mx-auto mt-20 grid max-w-[1600px] grid-cols-1 gap-16 px-6 pb-32 md:mt-32 md:grid-cols-12 md:gap-12 md:px-12">
+      <div className="contact-body mx-auto grid max-w-[1600px] grid-cols-1 gap-16 px-6 pb-32 pt-20 md:grid-cols-12 md:gap-12 md:px-12 md:pt-28">
         {/* Left — email, offices, leadership, credentials */}
         <div className="contact-reveal flex flex-col gap-12 md:col-span-5">
           <div>

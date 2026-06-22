@@ -6,6 +6,7 @@ import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useIsomorphicLayoutEffect } from "@/lib/useIsomorphicLayoutEffect";
 import { identity, mission, values, timeline, strengths } from "@/lib/company";
+import { FlowPattern } from "@/components/FlowPattern";
 
 // Editorial imagery for the staggered statement bands (Unsplash placeholders).
 const heritageImages = [
@@ -42,6 +43,40 @@ export default function AboutPage() {
         });
       });
 
+      // Timeline: draw the spine top→bottom, then stagger each milestone in.
+      const tlSpine = ref.current?.querySelector<HTMLElement>(".timeline-spine");
+      const tlItems = ref.current?.querySelectorAll<HTMLElement>(".timeline-item");
+      if (tlSpine && tlItems && tlItems.length) {
+        const tl = gsap.timeline({
+          scrollTrigger: { trigger: ".timeline-list", start: "top 78%" },
+        });
+        tl.from(tlSpine, {
+          scaleY: 0,
+          transformOrigin: "top center",
+          duration: 0.9,
+          ease: "power2.out",
+        }).from(
+          tlItems,
+          {
+            x: -24,
+            opacity: 0,
+            duration: 0.7,
+            ease: "power3.out",
+            stagger: 0.18,
+          },
+          "-=0.5"
+        );
+        // Pop each node as its row arrives.
+        gsap.from(ref.current!.querySelectorAll(".timeline-node"), {
+          scale: 0,
+          duration: 0.5,
+          ease: "back.out(2)",
+          stagger: 0.18,
+          scrollTrigger: { trigger: ".timeline-list", start: "top 78%" },
+          delay: 0.5,
+        });
+      }
+
       // Soft parallax drift inside framed photos.
       gsap.utils.toArray<HTMLElement>(".about-parallax").forEach((el) => {
         gsap.fromTo(
@@ -64,16 +99,27 @@ export default function AboutPage() {
   }, []);
 
   return (
-    <section ref={ref} className="bg-off-white text-ink">
+    <section ref={ref} className="relative bg-off-white text-ink">
+      {/* Soft brand gradient + flowing-line accent behind the intro */}
+      <div className="bmp-grad-corner bmp-fade-y-soft pointer-events-none absolute inset-x-0 top-0 h-screen" />
+      <FlowPattern
+        variant="blue"
+        opacity={0.32}
+        className="bmp-fade-tr absolute right-0 top-0 h-[560px] w-[58%] md:h-[680px] md:w-[48%]"
+      />
+
       {/* ───────────────── Hero — large centered statement ───────────────── */}
-      <div className="mx-auto max-w-[1300px] px-6 pt-44 text-center md:px-12 md:pt-64">
+      <div className="relative mx-auto max-w-[1300px] px-6 pt-44 text-center md:px-12 md:pt-64">
         <span className="page-sub text-xs uppercase tracking-[0.25em] text-haven-blue">
           Tentang Kami
         </span>
         <h1 className="mx-auto mt-8 max-w-5xl font-display text-[2.4rem] font-medium leading-[1.08] tracking-tightest text-ink sm:text-5xl md:text-6xl lg:text-7xl">
           {[
-            "Didefinisikan oleh keselamatan,",
-            "keandalan, dan profesionalisme.",
+            <>Didefinisikan oleh keselamatan,</>,
+            <>
+              keandalan, dan{" "}
+              <span className="italic text-bmp-red">profesionalisme</span>.
+            </>,
           ].map((line, i) => (
             <span key={i} className="block overflow-hidden pb-[0.08em]">
               <span className="page-line-inner block">{line}</span>
@@ -112,7 +158,7 @@ export default function AboutPage() {
 
         <div className="mt-20 grid grid-cols-1 gap-12 md:mt-28 md:grid-cols-12 md:gap-8">
           <h2 className="reveal col-span-1 font-display text-3xl font-medium leading-[1.1] tracking-tight md:col-span-6 md:text-5xl">
-            Dua grup pelayaran. Satu komitmen.
+            Dua grup pelayaran. Satu <span className="italic text-bmp-red">komitmen</span>.
           </h2>
           <div className="reveal col-span-1 flex flex-col gap-6 text-base leading-relaxed text-ink-soft md:col-span-5 md:col-start-8 md:text-lg">
             <p>
@@ -134,8 +180,14 @@ export default function AboutPage() {
       </div>
 
       {/* ───────────── Statement band — big quote on blue ───────────── */}
-      <div className="reveal-block relative left-1/2 mt-32 w-screen -translate-x-1/2 bg-haven-blue py-28 text-white md:mt-48 md:py-44">
-        <div className="mx-auto max-w-[1400px] px-6 md:px-12">
+      <div className="reveal-block relative left-1/2 mt-32 w-screen -translate-x-1/2 overflow-hidden bg-haven-blue py-28 text-white md:mt-48 md:py-44">
+        <FlowPattern
+          variant="cream"
+          opacity={0.1}
+          position="center"
+          className="absolute inset-0"
+        />
+        <div className="relative mx-auto max-w-[1400px] px-6 md:px-12">
           <p className="reveal max-w-5xl font-display text-2xl font-light leading-[1.25] tracking-tight md:text-4xl lg:text-5xl">
             “Menjadi perusahaan pelayaran dan jasa pertambangan yang andal,
             profesional, dan terpercaya dalam mendukung operasional pengangkutan
@@ -158,7 +210,7 @@ export default function AboutPage() {
       <div className="reveal-block mx-auto mt-32 max-w-[1600px] px-6 md:mt-48 md:px-12">
         <div className="grid grid-cols-1 gap-12 md:grid-cols-12 md:gap-8">
           <h2 className="reveal col-span-1 font-display text-3xl font-medium leading-[1.1] tracking-tight md:col-span-5 md:text-5xl">
-            Tanpa kompromi pada keselamatan.
+            Tanpa kompromi pada <span className="italic text-bmp-red">keselamatan</span>.
           </h2>
           <p className="reveal col-span-1 self-end text-base leading-relaxed text-ink-soft md:col-span-5 md:col-start-8 md:text-lg">
             Setiap unit beroperasi sesuai standar HSE KPC yang ketat dan standar
@@ -209,32 +261,64 @@ export default function AboutPage() {
         </div>
       </div>
 
-      {/* ───────────── Timeline ───────────── */}
-      <div className="reveal-block mx-auto mt-32 max-w-[1600px] px-6 md:mt-48 md:px-12">
-        <h2 className="reveal font-display text-3xl font-medium tracking-tight md:text-5xl">
-          Perjalanan kami.
-        </h2>
-        <div className="reveal mt-12 border-t border-black/10 md:mt-16">
-          {timeline.map((item) => (
-            <div
-              key={item.date}
-              className="group grid grid-cols-1 gap-2 border-b border-black/10 py-7 transition-colors duration-300 hover:bg-black/[0.02] md:grid-cols-12 md:items-baseline md:gap-8 md:px-2"
-            >
-              <span className="font-display text-base text-haven-blue md:col-span-3 md:text-xl">
-                {item.date}
-              </span>
-              <p className="text-base leading-relaxed text-ink-soft md:col-span-9 md:text-lg">
-                {item.event}
-              </p>
-            </div>
-          ))}
+      {/* ───────────── Timeline — coloured full-bleed band ───────────── */}
+      <div className="reveal-block relative left-1/2 mt-32 w-screen -translate-x-1/2 overflow-hidden md:mt-48">
+        {/* Faint flowing pattern (no gradient on content sections) */}
+        <FlowPattern
+          variant="blue"
+          opacity={0.1}
+          position="center"
+          className="absolute inset-0"
+        />
+
+        <div className="relative mx-auto max-w-[1600px] px-6 py-28 md:px-12 md:py-40">
+          <h2 className="reveal font-display text-3xl font-medium tracking-tight text-ink md:text-5xl">
+            Perjalanan <span className="italic text-bmp-red">kami</span>.
+          </h2>
+
+          {/* Vertical timeline: a line runs down the left, a node per milestone */}
+          <ol className="timeline-list relative mt-16 md:mt-24">
+            {/* the spine */}
+            <span
+              aria-hidden
+              className="timeline-spine absolute left-[7px] top-2 bottom-2 w-px bg-haven-blue/25 md:left-[9px]"
+            />
+            {timeline.map((item, i) => (
+              <li
+                key={item.date}
+                className="timeline-item relative grid grid-cols-1 gap-2 pb-20 pl-10 last:pb-0 md:grid-cols-12 md:gap-8 md:pb-28 md:pl-14"
+              >
+                {/* node */}
+                <span
+                  aria-hidden
+                  className="timeline-node absolute left-0 top-1 flex h-[15px] w-[15px] items-center justify-center md:h-[19px] md:w-[19px]"
+                >
+                  <span className="h-[15px] w-[15px] rounded-full border-2 border-haven-blue bg-off-white md:h-[19px] md:w-[19px]" />
+                  <span className="absolute h-[6px] w-[6px] rounded-full bg-haven-blue md:h-[7px] md:w-[7px]" />
+                </span>
+
+                <div className="md:col-span-3">
+                  <span className="font-display text-base font-medium text-haven-blue md:text-xl">
+                    {item.date}
+                  </span>
+                  <span className="mt-1 block text-xs uppercase tracking-[0.18em] text-ink-soft/70">
+                    Tahap {String(i + 1).padStart(2, "0")}
+                  </span>
+                </div>
+
+                <p className="text-base leading-relaxed text-ink md:col-span-9 md:text-lg">
+                  {item.event}
+                </p>
+              </li>
+            ))}
+          </ol>
         </div>
       </div>
 
       {/* ───────────── Strengths grid ───────────── */}
       <div className="reveal-block mx-auto mt-32 max-w-[1600px] px-6 md:mt-48 md:px-12">
         <h2 className="reveal font-display text-3xl font-medium tracking-tight md:text-5xl">
-          Keunggulan &amp; kompetensi.
+          Keunggulan &amp; <span className="italic text-bmp-red">kompetensi</span>.
         </h2>
         <div className="reveal mt-12 grid grid-cols-1 gap-px overflow-hidden rounded-md border border-black/10 bg-black/10 sm:grid-cols-2 lg:grid-cols-3 md:mt-16">
           {strengths.map((s) => (
@@ -253,7 +337,7 @@ export default function AboutPage() {
       {/* ───────────── Identity table ───────────── */}
       <div className="reveal-block mx-auto mt-32 max-w-[1600px] px-6 pb-32 md:mt-48 md:px-12 md:pb-48">
         <h2 className="reveal font-display text-3xl font-medium tracking-tight md:text-5xl">
-          Identitas perusahaan.
+          Identitas <span className="italic text-bmp-red">perusahaan</span>.
         </h2>
         <dl className="reveal mt-12 border-t border-black/10 md:mt-16">
           {identity.map((row) => (

@@ -129,7 +129,7 @@ export default function ProjectsGrid() {
         {/* Left column — heading, description, spec list */}
         <div className="projects-head flex flex-col">
           <h2 className="projects-heading max-w-md font-display text-3xl font-medium leading-[1.05] tracking-tight text-ink md:text-5xl">
-            Dua unit Floating Crane, beroperasi penuh.
+            Dua unit <span className="italic text-bmp-red">Floating Crane</span>, beroperasi penuh.
           </h2>
 
           <p className="projects-desc mt-8 max-w-md text-base leading-relaxed text-ink-soft">

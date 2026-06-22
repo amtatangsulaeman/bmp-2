@@ -5,10 +5,13 @@ import Image from "next/image";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useIsomorphicLayoutEffect } from "@/lib/useIsomorphicLayoutEffect";
+import { FlowPattern } from "@/components/FlowPattern";
 
 const headlineLines = [
-  "Spesialis pengangkutan",
-  "batubara floating crane.",
+  <>Spesialis pengangkutan</>,
+  <>
+    batubara <span className="italic text-bmp-red">floating crane</span>.
+  </>,
 ];
 
 // Hero image carousel — maritime / coal-handling placeholders (Unsplash).
@@ -69,7 +72,15 @@ export default function Hero() {
 
   return (
     <section ref={heroRef} className="relative">
-      <div className="hero-stage">
+      {/* Soft brand gradient wash behind the hero */}
+      <div className="bmp-grad-corner bmp-fade-y-soft pointer-events-none absolute inset-x-0 top-0 h-screen" />
+      {/* Flowing-line accent, top-right corner — fades toward the headline */}
+      <FlowPattern
+        variant="blue"
+        opacity={0.32}
+        className="bmp-fade-tr absolute right-0 top-0 h-[520px] w-[62%] md:h-[640px] md:w-[52%]"
+      />
+      <div className="hero-stage relative">
         {/* Text block — sits at the top */}
         <div className="hero-textlayer mx-auto max-w-[1600px] px-6 pt-40 md:px-12 md:pt-52">
           <h1 className="font-display text-[2.75rem] font-medium leading-[1.12] tracking-tightest text-ink sm:text-6xl md:text-7xl lg:text-[6.5rem]">
@@ -91,8 +102,8 @@ export default function Hero() {
 
         </div>
 
-        {/* 100vh image below the text */}
-        <div className="hero-media relative mx-6 mt-16 h-screen overflow-hidden rounded-md bg-black/5 md:mx-12 md:mt-24">
+        {/* 100vh image below the text — full-bleed, no side margins */}
+        <div className="hero-media relative mt-16 h-screen overflow-hidden bg-black/5 md:mt-24">
           <div className="hero-media-inner absolute inset-0 scale-125">
             {heroImages.map((src, i) => (
               <Image

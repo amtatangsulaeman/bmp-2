@@ -15,7 +15,7 @@ const config: Config = {
         // Brand palette — PT Bintang Meranti Persada
         "haven-blue": "#215eb8", // brand blue (primary)
         "bmp-blue": "#215eb8",
-        "bmp-red": "#ed3237",
+        "bmp-red": "#ed2d33",
         "bmp-gold": "#c49a4a",
       },
       fontFamily: {

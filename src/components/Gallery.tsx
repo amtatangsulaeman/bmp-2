@@ -5,6 +5,7 @@ import Image from "next/image";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useIsomorphicLayoutEffect } from "@/lib/useIsomorphicLayoutEffect";
+import { FlowPattern } from "@/components/FlowPattern";
 
 // Staggered editorial gallery — left column sits higher, right column drops
 // down, echoing the reference layout. Maritime / coal-handling (Unsplash).
@@ -54,13 +55,13 @@ export default function Gallery() {
         scrollTrigger: { trigger: ".gallery-grid", start: "top 80%" },
       });
 
-      // Gentle parallax drift on each gallery photo as it scrolls through view.
+      // Parallax drift on each gallery photo as it scrolls through view.
       gsap.utils.toArray<HTMLElement>(".gallery-parallax").forEach((el) => {
         gsap.fromTo(
           el,
-          { yPercent: -8 },
+          { yPercent: -15 },
           {
-            yPercent: 8,
+            yPercent: 15,
             ease: "none",
             scrollTrigger: {
               trigger: el,
@@ -80,11 +81,20 @@ export default function Gallery() {
     <section
       id="galeri"
       ref={sectionRef}
-      className="mx-auto max-w-[1600px] px-6 py-24 md:px-12 md:py-36"
+      className="relative px-6 py-24 md:px-12 md:py-36"
     >
+      {/* Faint flowing pattern (no gradient on content sections) */}
+      <FlowPattern
+        variant="blue"
+        opacity={0.1}
+        position="center"
+        className="absolute inset-0"
+      />
+
+      <div className="relative mx-auto max-w-[1600px]">
       <div className="gallery-head">
         <h2 className="gallery-heading max-w-2xl font-display text-3xl font-medium leading-[1.05] tracking-tight text-ink md:text-5xl lg:text-6xl">
-          Operasional di lapangan.
+          Operasional di <span className="italic text-bmp-red">lapangan</span>.
         </h2>
       </div>
 
@@ -96,7 +106,7 @@ export default function Gallery() {
             .map((item) => (
               <figure key={item.src} className="gallery-item">
                 <div className={`relative w-full overflow-hidden bg-black/5 ${item.ratio}`}>
-                  <div className="gallery-parallax absolute inset-x-0 -top-[8%] h-[116%]">
+                  <div className="gallery-parallax absolute inset-x-0 -top-[15%] h-[130%]">
                     <Image
                       src={item.src}
                       alt={item.caption}
@@ -119,7 +129,7 @@ export default function Gallery() {
             .map((item) => (
               <figure key={item.src} className="gallery-item">
                 <div className={`relative w-full overflow-hidden bg-black/5 ${item.ratio}`}>
-                  <div className="gallery-parallax absolute inset-x-0 -top-[8%] h-[116%]">
+                  <div className="gallery-parallax absolute inset-x-0 -top-[15%] h-[130%]">
                     <Image
                       src={item.src}
                       alt={item.caption}
@@ -135,6 +145,7 @@ export default function Gallery() {
               </figure>
             ))}
         </div>
+      </div>
       </div>
     </section>
   );

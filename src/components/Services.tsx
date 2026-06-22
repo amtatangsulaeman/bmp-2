@@ -137,7 +137,8 @@ export default function Services() {
     >
       <div className="services-head">
         <h2 className="services-heading max-w-2xl font-display text-3xl font-medium leading-[1.05] tracking-tight text-ink md:text-5xl lg:text-6xl">
-          Layanan terintegrasi rantai pasok batubara.
+          Layanan terintegrasi rantai pasok{" "}
+          <span className="italic text-bmp-red">batubara</span>.
         </h2>
       </div>
 

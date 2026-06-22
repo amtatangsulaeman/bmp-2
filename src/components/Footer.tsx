@@ -5,6 +5,7 @@ import Image from "next/image";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useIsomorphicLayoutEffect } from "@/lib/useIsomorphicLayoutEffect";
+import { FlowPattern } from "@/components/FlowPattern";
 
 const footerNav = [
   { label: "Beranda", href: "/" },
@@ -45,9 +46,17 @@ export default function Footer() {
     <footer
       id="footer"
       ref={footerRef}
-      className="overflow-hidden bg-haven-blue text-white"
+      className="relative overflow-hidden bg-haven-blue text-white"
     >
-      <div className="mx-auto flex min-h-screen max-w-[1600px] flex-col px-6 pb-8 pt-10 md:px-12 md:pb-10 md:pt-12">
+      {/* Flowing-line field across the footer, fading top & bottom */}
+      <FlowPattern
+        variant="cream"
+        opacity={0.22}
+        position="center"
+        className="bmp-fade-y absolute inset-0"
+      />
+
+      <div className="relative mx-auto flex min-h-screen max-w-[1600px] flex-col px-6 pb-8 pt-10 md:px-12 md:pb-10 md:pt-12">
         {/* Top row: logo + nav (left), social (right) */}
         <div className="flex items-start justify-between">
           <div className="footer-top">
@@ -57,7 +66,7 @@ export default function Footer() {
               className="inline-block rounded-lg bg-white px-4 py-3"
             >
               <Image
-                src="/logo/black_logo.png"
+                src="/logo/logo-main.png"
                 alt="PT Bintang Meranti Persada"
                 width={2456}
                 height={439}

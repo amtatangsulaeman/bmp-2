@@ -5,6 +5,7 @@ import Image from "next/image";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useIsomorphicLayoutEffect } from "@/lib/useIsomorphicLayoutEffect";
+import { FlowPattern } from "@/components/FlowPattern";
 
 // Three-photo band — middle tile carries the frosted caption. Maritime /
 // coal-handling placeholders (Unsplash).
@@ -113,12 +114,21 @@ export default function Philosophy() {
     <section
       id="philosophy"
       ref={sectionRef}
-      className="mx-auto max-w-[1600px] px-6 py-32 md:px-12 md:py-56"
+      className="relative px-6 py-32 md:px-12 md:py-56"
     >
+      {/* Faint flowing pattern (no gradient on content sections) */}
+      <FlowPattern
+        variant="blue"
+        opacity={0.1}
+        position="center"
+        className="absolute inset-0"
+      />
+
+      <div className="relative mx-auto max-w-[1600px]">
       <div className="grid grid-cols-1 gap-12 md:grid-cols-12 md:gap-8">
         <h2 className="philosophy-heading col-span-1 font-display text-3xl font-medium leading-[1.1] tracking-tight text-ink md:col-span-7 md:text-5xl lg:text-6xl">
-          Mitra resmi dalam rantai pasok batubara nasional di kawasan KPC
-          Tanjung Bara.
+          Mitra resmi dalam rantai pasok batubara nasional di kawasan{" "}
+          <span className="italic text-bmp-red">KPC Tanjung Bara</span>.
         </h2>
 
         <div className="col-span-1 flex flex-col gap-6 md:col-span-4 md:col-start-9">
@@ -166,7 +176,7 @@ export default function Philosophy() {
       </div>
 
       {/* Three-photo band — caption overlaid on the middle tile with a frosted box */}
-      <div className="philosophy-band mt-20 grid grid-cols-1 items-start gap-10 sm:grid-cols-3 md:mt-32">
+      <div className="philosophy-band mt-28 grid grid-cols-1 items-start gap-10 sm:grid-cols-3 md:mt-40">
         {photos.map((photo, i) => (
           <figure
             key={photo.src}
@@ -192,6 +202,7 @@ export default function Philosophy() {
             )}
           </figure>
         ))}
+      </div>
       </div>
     </section>
   );
