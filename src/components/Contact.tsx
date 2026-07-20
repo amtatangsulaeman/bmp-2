@@ -94,7 +94,7 @@ export default function Contact() {
 
       {/* Body */}
       <div className="contact-body mx-auto grid max-w-[1600px] grid-cols-1 gap-16 px-6 pb-32 pt-20 md:grid-cols-12 md:gap-12 md:px-12 md:pt-28">
-        {/* Left — email, offices, leadership, credentials */}
+        {/* Left — email, offices, credentials */}
         <div className="contact-reveal flex flex-col gap-12 md:col-span-5">
           <div>
             <div className="text-xs uppercase tracking-[0.18em] text-ink-soft">
@@ -123,26 +123,6 @@ export default function Contact() {
                 </p>
               </div>
             ))}
-          </div>
-
-          {/* Leadership */}
-          <div className="border-t border-black/10 pt-8">
-            <div className="text-xs uppercase tracking-[0.18em] text-ink-soft">
-              Pimpinan
-            </div>
-            <ul className="mt-5 flex flex-col">
-              {company.leadership.map((p) => (
-                <li
-                  key={p.role}
-                  className="flex items-baseline justify-between gap-6 border-b border-black/10 py-4 first:border-t"
-                >
-                  <span className="text-sm uppercase tracking-[0.12em] text-ink-soft">
-                    {p.role}
-                  </span>
-                  <span className="font-display text-base text-ink">{p.name}</span>
-                </li>
-              ))}
-            </ul>
           </div>
 
           {/* Credentials */}

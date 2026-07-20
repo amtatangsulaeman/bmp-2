@@ -7,22 +7,21 @@ import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useIsomorphicLayoutEffect } from "@/lib/useIsomorphicLayoutEffect";
 import { FlowPattern } from "@/components/FlowPattern";
 
-// Three-photo band — middle tile carries the frosted caption. Maritime /
-// coal-handling placeholders (Unsplash).
+// Three-photo band — middle tile carries the frosted caption.
 const photos = [
   {
-    src: "https://images.unsplash.com/photo-1605281317010-fe5ffe798166?auto=format&fit=crop&w=1200&q=80",
+    src: "/images/crane-11.jpg",
     alt: "Operasional Floating Crane di perairan KPC",
     caption: null as string | null,
   },
   {
-    src: "https://images.unsplash.com/photo-1578575437130-527eed3abbec?auto=format&fit=crop&w=1200&q=80",
+    src: "/images/crane-12.jpg",
     alt: "Kawasan terminal batubara KPC Tanjung Bara",
     caption:
       "Salah satu terminal ekspor batubara tersibuk di dunia — kapasitas angkut melebihi 38 juta ton per tahun.",
   },
   {
-    src: "https://images.unsplash.com/photo-1494412651409-8963ce7935a7?auto=format&fit=crop&w=1200&q=80",
+    src: "/images/crane-13.jpg",
     alt: "Crane bongkar muat batubara di anchorage",
     caption: null as string | null,
   },
@@ -127,8 +126,8 @@ export default function Philosophy() {
       <div className="relative mx-auto max-w-[1600px]">
       <div className="grid grid-cols-1 gap-12 md:grid-cols-12 md:gap-8">
         <h2 className="philosophy-heading col-span-1 font-display text-3xl font-medium leading-[1.1] tracking-tight text-ink md:col-span-7 md:text-5xl lg:text-6xl">
-          Mitra resmi dalam rantai pasok batubara nasional di kawasan{" "}
-          <span className="italic text-bmp-red">KPC Tanjung Bara</span>.
+          Leading <span className="italic text-bmp-red">Maritime Solutions</span> Provider
+          
         </h2>
 
         <div className="col-span-1 flex flex-col gap-6 md:col-span-4 md:col-start-9">

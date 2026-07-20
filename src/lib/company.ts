@@ -206,8 +206,7 @@ export const fleet: FleetUnit[] = [
   {
     name: "FC Sumber 1001",
     code: "FQ4035",
-    image:
-      "https://images.unsplash.com/photo-1605281317010-fe5ffe798166?auto=format&fit=crop&w=1600&q=80",
+    image: "/images/crane-5.jpg",
     caption: "Ponton biru-abu, crane kuning, rumah mesin merah, grab bucket clamshell 4-rope",
     specs: [
       { label: "Pabrikan Mesin", value: "Guangxi Yuchai Machinery Co., Ltd (China)" },
@@ -223,8 +222,7 @@ export const fleet: FleetUnit[] = [
   {
     name: "FC Sumber 1002",
     code: "FQ5035",
-    image:
-      "https://images.unsplash.com/photo-1494412651409-8963ce7935a7?auto=format&fit=crop&w=1600&q=80",
+    image: "/images/crane-6.jpg",
     caption: "Ponton hitam-abu, crane kuning, rumah mesin merah, grab bucket merah",
     specs: [
       { label: "Pabrikan Mesin", value: "Weichai Heavy Machinery / Weichai Power Co., Ltd (China)" },

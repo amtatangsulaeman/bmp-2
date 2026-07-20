@@ -112,7 +112,7 @@ export default function Footer() {
             <a href="#projects" className="group mt-4 block">
               <div className="relative aspect-[16/10] w-full overflow-hidden bg-white/10">
                 <Image
-                  src="https://images.unsplash.com/photo-1494412651409-8963ce7935a7?auto=format&fit=crop&w=1200&q=80"
+                  src="/images/crane-20.jpg"
                   alt="FC Sumber 1002 — KPC Tanjung Bara"
                   fill
                   sizes="(max-width: 768px) 100vw, 384px"

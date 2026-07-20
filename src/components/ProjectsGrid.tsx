@@ -17,15 +17,13 @@ const units: Unit[] = [
   {
     name: "FC Sumber 1001",
     spec: "Yuchai · SWL 45 ton",
-    image:
-      "https://images.unsplash.com/photo-1605281317010-fe5ffe798166?auto=format&fit=crop&w=1600&q=80",
+    image: "/images/crane-5.jpg",
     caption: "FC Sumber 1001 — KPC Tanjung Bara, Sangatta",
   },
   {
     name: "FC Sumber 1002",
     spec: "Weichai · SWL 55 ton",
-    image:
-      "https://images.unsplash.com/photo-1494412651409-8963ce7935a7?auto=format&fit=crop&w=1600&q=80",
+    image: "/images/crane-6.jpg",
     caption: "FC Sumber 1002 — KPC Tanjung Bara, Sangatta",
   },
 ];
@@ -129,7 +127,7 @@ export default function ProjectsGrid() {
         {/* Left column — heading, description, spec list */}
         <div className="projects-head flex flex-col">
           <h2 className="projects-heading max-w-md font-display text-3xl font-medium leading-[1.05] tracking-tight text-ink md:text-5xl">
-            Dua unit <span className="italic text-bmp-red">Floating Crane</span>, beroperasi penuh.
+            Our <span className="italic text-bmp-red">Core Services</span>
           </h2>
 
           <p className="projects-desc mt-8 max-w-md text-base leading-relaxed text-ink-soft">

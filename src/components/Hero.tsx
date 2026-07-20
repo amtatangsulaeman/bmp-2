@@ -8,18 +8,18 @@ import { useIsomorphicLayoutEffect } from "@/lib/useIsomorphicLayoutEffect";
 import { FlowPattern } from "@/components/FlowPattern";
 
 const headlineLines = [
-  <>Spesialis pengangkutan</>,
+  <>Profesional</>,
   <>
-    batubara <span className="italic text-bmp-red">floating crane</span>.
+    <span className="italic text-bmp-red">Floating Crane</span> 
   </>,
+  <>Services</>,
 ];
 
-// Hero image carousel — maritime / coal-handling placeholders (Unsplash).
 const heroImages = [
-  "https://images.unsplash.com/photo-1605281317010-fe5ffe798166?auto=format&fit=crop&w=2000&q=80", // cargo ship at sea
-  "https://images.unsplash.com/photo-1494412651409-8963ce7935a7?auto=format&fit=crop&w=2000&q=80", // port crane
-  "https://images.unsplash.com/photo-1610552050890-fe99536c2615?auto=format&fit=crop&w=2000&q=80", // industrial port
-  "https://images.unsplash.com/photo-1545459720-aac8509eb02c?auto=format&fit=crop&w=2000&q=80", // bulk carrier
+  "/images/crane-1.jpg",
+  "/images/crane-2.jpg",
+  "/images/crane-3.jpg",
+  "/images/crane-4.jpg",
 ];
 
 export default function Hero() {

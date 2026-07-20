@@ -46,15 +46,15 @@ export default function FleetPage() {
       {/* Hero */}
       <div className="relative mx-auto max-w-[1600px] px-6 pt-40 md:px-12 md:pt-52">
         <span className="page-sub text-xs uppercase tracking-[0.2em] text-haven-blue">
-          Armada
+          Fleet & Equipment
         </span>
         <h1 className="mt-6 font-display text-[2.75rem] font-medium leading-[1.08] tracking-tightest text-ink sm:text-6xl md:text-7xl lg:text-[6rem]">
           {[
             <>
-              Dua unit <span className="italic text-bmp-red">Floating</span>
+              Our<span className="italic text-bmp-red">Floating</span>
             </>,
-            <>
-              <span className="italic text-bmp-red">Crane</span>, penuh aktif.
+            <> 
+              <span className="italic text-bmp-red">Crane</span> Fleet
             </>,
           ].map((line, i) => (
             <span key={i} className="block overflow-hidden pb-[0.08em]">

@@ -6,11 +6,11 @@ import gsap from "gsap";
 import { useIsomorphicLayoutEffect } from "@/lib/useIsomorphicLayoutEffect";
 
 const navItems = [
-  { label: "Beranda", href: "/" },
-  { label: "Tentang", href: "/tentang" },
-  { label: "Armada", href: "/armada" },
-  { label: "Layanan", href: "/layanan" },
-  { label: "Kontak", href: "/contact" },
+  { label: "Home", href: "/" },
+  { label: "About", href: "/tentang" },
+  { label: "Fleet & Equipment", href: "/armada" },
+  { label: "Services", href: "/layanan" },
+  { label: "Contact Us", href: "/contact" },
 ];
 
 export default function Header() {

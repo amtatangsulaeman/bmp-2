@@ -8,17 +8,16 @@ import { useIsomorphicLayoutEffect } from "@/lib/useIsomorphicLayoutEffect";
 import { identity, mission, values, timeline, strengths } from "@/lib/company";
 import { FlowPattern } from "@/components/FlowPattern";
 
-// Editorial imagery for the staggered statement bands (Unsplash placeholders).
 const heritageImages = [
-  "https://images.unsplash.com/photo-1605281317010-fe5ffe798166?auto=format&fit=crop&w=1200&q=80",
-  "https://images.unsplash.com/photo-1578575437130-527eed3abbec?auto=format&fit=crop&w=1200&q=80",
-  "https://images.unsplash.com/photo-1494412651409-8963ce7935a7?auto=format&fit=crop&w=1200&q=80",
+  "/images/crane-14.jpg",
+  "/images/crane-15.jpg",
+  "/images/crane-16.jpg",
 ];
 
 const precisionImages = [
-  "https://images.unsplash.com/photo-1610552050890-fe99536c2615?auto=format&fit=crop&w=1200&q=80",
-  "https://images.unsplash.com/photo-1545459720-aac8509eb02c?auto=format&fit=crop&w=1200&q=80",
-  "https://images.unsplash.com/photo-1518709268805-4e9042af9f23?auto=format&fit=crop&w=1200&q=80",
+  "/images/crane-17.jpg",
+  "/images/crane-18.jpg",
+  "/images/crane-19.jpg",
 ];
 
 export default function AboutPage() {
@@ -111,14 +110,13 @@ export default function AboutPage() {
       {/* ───────────────── Hero — large centered statement ───────────────── */}
       <div className="relative mx-auto max-w-[1300px] px-6 pt-44 text-center md:px-12 md:pt-64">
         <span className="page-sub text-xs uppercase tracking-[0.25em] text-haven-blue">
-          Tentang Kami
+          Company Story
         </span>
         <h1 className="mx-auto mt-8 max-w-5xl font-display text-[2.4rem] font-medium leading-[1.08] tracking-tightest text-ink sm:text-5xl md:text-6xl lg:text-7xl">
           {[
-            <>Didefinisikan oleh keselamatan,</>,
+            <>A Brief Story</>,
             <>
-              keandalan, dan{" "}
-              <span className="italic text-bmp-red">profesionalisme</span>.
+              <span className="italic text-bmp-red">About The Company</span>.
             </>,
           ].map((line, i) => (
             <span key={i} className="block overflow-hidden pb-[0.08em]">

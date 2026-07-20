@@ -136,8 +136,8 @@ export default function Services() {
       className="mx-auto max-w-[1600px] px-6 py-24 md:px-12 md:py-36"
     >
       <div className="services-head">
-        <h2 className="services-heading max-w-2xl font-display text-3xl font-medium leading-[1.05] tracking-tight text-ink md:text-5xl lg:text-6xl">
-          Layanan terintegrasi rantai pasok{" "}
+        <h2 className="page-sub mt-8 max-w-xl text-base leading-relaxed text-ink-soft md:text-lg">
+          Comprehensive floating crane solutions for all your maritime lifting and transportation needs{" "}
           <span className="italic text-bmp-red">batubara</span>.
         </h2>
       </div>

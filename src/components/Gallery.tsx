@@ -8,25 +8,25 @@ import { useIsomorphicLayoutEffect } from "@/lib/useIsomorphicLayoutEffect";
 import { FlowPattern } from "@/components/FlowPattern";
 
 // Staggered editorial gallery — left column sits higher, right column drops
-// down, echoing the reference layout. Maritime / coal-handling (Unsplash).
+// down, echoing the reference layout.
 const gallery = [
   {
-    src: "https://images.unsplash.com/photo-1605281317010-fe5ffe798166?auto=format&fit=crop&w=1400&q=80",
+    src: "/images/crane-7.jpg",
     caption: "Floating Crane saat transshipment — Tanjung Bara, Sangatta",
     ratio: "aspect-[4/3]",
   },
   {
-    src: "https://images.unsplash.com/photo-1610552050890-fe99536c2615?auto=format&fit=crop&w=1400&q=80",
+    src: "/images/crane-8.jpg",
     caption: "Operasional bongkar muat batubara, 24 jam non-stop",
     ratio: "aspect-[3/4]",
   },
   {
-    src: "https://images.unsplash.com/photo-1494412651409-8963ce7935a7?auto=format&fit=crop&w=1400&q=80",
+    src: "/images/crane-9.jpg",
     caption: "Crane bongkar muat di area anchorage KPC",
     ratio: "aspect-[3/4]",
   },
   {
-    src: "https://images.unsplash.com/photo-1545459720-aac8509eb02c?auto=format&fit=crop&w=1400&q=80",
+    src: "/images/crane-10.jpg",
     caption: "Bulk carrier menanti muatan ekspor batubara",
     ratio: "aspect-[4/3]",
   },

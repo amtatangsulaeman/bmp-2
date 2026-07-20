@@ -44,14 +44,14 @@ export default function ServicesPage() {
       {/* Hero */}
       <div className="relative mx-auto max-w-[1600px] px-6 pt-40 md:px-12 md:pt-52">
         <span className="page-sub text-xs uppercase tracking-[0.2em] text-haven-blue">
-          Layanan
+          Our Services
         </span>
         <h1 className="mt-6 font-display text-[2.75rem] font-medium leading-[1.08] tracking-tightest text-ink sm:text-6xl md:text-7xl lg:text-[6rem]">
           {[
-            <>Layanan terintegrasi</>,
-            <>
-              rantai pasok <span className="italic text-bmp-red">batubara</span>.
-            </>,
+            <>Floating Crane Services</>
+            // <>
+            //   rantai pasok <span className="italic text-bmp-red">batubara</span>.
+            // </>,
           ].map((line, i) => (
             <span key={i} className="block overflow-hidden pb-[0.08em]">
               <span className="page-line-inner block">{line}</span>
