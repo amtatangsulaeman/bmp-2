@@ -81,7 +81,7 @@ export default function Gallery() {
     <section
       id="galeri"
       ref={sectionRef}
-      className="relative px-6 py-24 md:px-12 md:py-36"
+      className="relative px-6 py-16 md:px-12 md:py-36"
     >
       {/* Faint flowing pattern (no gradient on content sections) */}
       <FlowPattern
@@ -99,7 +99,7 @@ export default function Gallery() {
       </div>
 
       {/* Staggered editorial gallery — two columns, right column offset down */}
-      <div className="gallery-grid mt-16 grid grid-cols-1 gap-[72px] sm:grid-cols-2 md:mt-24">
+      <div className="gallery-grid mt-16 grid grid-cols-1 gap-12 sm:grid-cols-2 sm:gap-[72px] md:mt-24">
         <div className="flex flex-col gap-[72px]">
           {gallery
             .filter((_, i) => i % 2 === 0)
@@ -111,7 +111,8 @@ export default function Gallery() {
                       src={item.src}
                       alt={item.caption}
                       fill
-                      sizes="(max-width: 640px) 100vw, 50vw"
+                      quality={80}
+                      sizes={item.ratio === "aspect-[3/4]" ? "(max-width: 640px) 240vw, 115vw" : "(max-width: 640px) 130vw, 65vw"}
                       className="object-cover"
                     />
                   </div>
@@ -123,7 +124,7 @@ export default function Gallery() {
             ))}
         </div>
 
-        <div className="flex flex-col gap-[72px] sm:mt-24">
+        <div className="flex flex-col gap-12 sm:mt-24 sm:gap-[72px]">
           {gallery
             .filter((_, i) => i % 2 === 1)
             .map((item) => (
@@ -134,7 +135,8 @@ export default function Gallery() {
                       src={item.src}
                       alt={item.caption}
                       fill
-                      sizes="(max-width: 640px) 100vw, 50vw"
+                      quality={80}
+                      sizes={item.ratio === "aspect-[3/4]" ? "(max-width: 640px) 240vw, 115vw" : "(max-width: 640px) 130vw, 65vw"}
                       className="object-cover"
                     />
                   </div>

@@ -1,6 +1,6 @@
 "use client";
 
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
@@ -15,16 +15,22 @@ const headlineLines = [
   <>Services</>,
 ];
 
+// position: crop focus, so the crane stays in frame on narrow (portrait) screens.
 const heroImages = [
-  "/images/crane-1.jpg",
-  "/images/crane-2.jpg",
-  "/images/crane-3.jpg",
-  "/images/crane-4.jpg",
+  { src: "/images/crane-1.jpg", position: "48% center" },
+  { src: "/images/crane-2.jpg", position: "62% center" },
+  { src: "/images/crane-3.jpg", position: "50% center" },
+  { src: "/images/crane-4.jpg", position: "62% center" },
 ];
 
 export default function Hero() {
   const heroRef = useRef<HTMLElement>(null);
   const [active, setActive] = useState(0);
+  // Load hero photos progressively: the active one plus the next, not all four at once.
+  const [loaded, setLoaded] = useState(2);
+  useEffect(() => {
+    setLoaded((n) => Math.max(n, Math.min(active + 2, heroImages.length)));
+  }, [active]);
 
   useIsomorphicLayoutEffect(() => {
     gsap.registerPlugin(ScrollTrigger);
@@ -40,23 +46,8 @@ export default function Hero() {
         })
         .from(".hero-desc", { y: 24, opacity: 0, duration: 1 }, "-=0.6")
         .from(".hero-media", { opacity: 0, duration: 1.2 }, "-=0.8");
+      // No scroll parallax here: it needs an oversized frame, which crops the 3:2 banner photos.
 
-      // Scroll parallax: the photo inside the 100vh frame drifts as the user
-      // scrolls past it, giving depth without breaking the layout.
-      gsap.fromTo(
-        ".hero-media-inner",
-        { yPercent: -10 },
-        {
-          yPercent: 10,
-          ease: "none",
-          scrollTrigger: {
-            trigger: ".hero-media",
-            start: "top bottom",
-            end: "bottom top",
-            scrub: true,
-          },
-        }
-      );
     }, heroRef);
 
     return () => ctx.revert();
@@ -102,17 +93,19 @@ export default function Hero() {
 
         </div>
 
-        {/* 100vh image below the text — full-bleed, no side margins */}
-        <div className="hero-media relative mt-16 h-screen overflow-hidden bg-black/5 md:mt-24">
-          <div className="hero-media-inner absolute inset-0 scale-125">
-            {heroImages.map((src, i) => (
+        {/* Phones: tall frame so the banner has presence (crop focus keeps the crane in view). Larger screens: 3:2 frame matching the photos, so nothing is cropped. */}
+        <div className="hero-media relative mt-12 h-[72svh] w-full overflow-hidden sm:mt-16 sm:aspect-[3/2] sm:h-auto bg-black/5 md:mt-24">
+          <div className="hero-media-inner absolute inset-0">
+            {heroImages.slice(0, loaded).map(({ src, position }, i) => (
               <Image
                 key={src}
                 src={src}
                 alt="Operasional Floating Crane PT Bintang Meranti Persada"
                 fill
                 priority={i === 0}
+                quality={80}
                 sizes="100vw"
+                style={{ objectPosition: position }}
                 className={`object-cover transition-opacity duration-[1200ms] ease-out ${
                   i === active ? "opacity-100" : "opacity-0"
                 }`}
@@ -128,7 +121,7 @@ export default function Hero() {
                 type="button"
                 aria-label={`Slide ${i + 1}`}
                 onClick={() => setActive(i)}
-                className={`h-1 rounded-full transition-all duration-500 ${
+                className={`relative h-1 rounded-full transition-all duration-500 after:absolute after:-inset-x-1 after:-inset-y-5 after:content-[''] ${
                   i === active ? "w-8 bg-white" : "w-3 bg-white/50"
                 }`}
               />

@@ -133,7 +133,7 @@ export default function Services() {
     <section
       id="layanan"
       ref={sectionRef}
-      className="mx-auto max-w-[1600px] px-6 py-24 md:px-12 md:py-36"
+      className="mx-auto max-w-[1600px] px-6 py-16 md:px-12 md:py-36"
     >
       <div className="services-head">
         <h2 className="page-sub mt-8 max-w-xl text-base leading-relaxed text-ink-soft md:text-lg">

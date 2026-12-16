@@ -93,7 +93,7 @@ export default function Contact() {
       </div>
 
       {/* Body */}
-      <div className="contact-body mx-auto grid max-w-[1600px] grid-cols-1 gap-16 px-6 pb-32 pt-20 md:grid-cols-12 md:gap-12 md:px-12 md:pt-28">
+      <div className="contact-body mx-auto grid max-w-[1600px] grid-cols-1 gap-16 px-6 pb-20 pt-16 md:grid-cols-12 md:gap-12 md:px-12 md:pt-28">
         {/* Left — email, offices, credentials */}
         <div className="contact-reveal flex flex-col gap-12 md:col-span-5">
           <div>

@@ -223,7 +223,7 @@ export const fleet: FleetUnit[] = [
     name: "FC Sumber 1002",
     code: "FQ5035",
     image: "/images/crane-6.jpg",
-    caption: "Ponton hitam-abu, crane kuning, rumah mesin merah, grab bucket merah",
+    caption: "Ponton biru, bangunan dek abu-abu tua, crane kuning, rumah mesin merah, grab bucket merah",
     specs: [
       { label: "Pabrikan Mesin", value: "Weichai Heavy Machinery / Weichai Power Co., Ltd (China)" },
       { label: "MG (Genset Crane)", value: "Weichai XCW8200ZD-2 · 1.104 kW @ 1.000 rpm" },

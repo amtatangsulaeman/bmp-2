@@ -56,7 +56,7 @@ export default function Footer() {
         className="bmp-fade-y absolute inset-0"
       />
 
-      <div className="relative mx-auto flex min-h-screen max-w-[1600px] flex-col px-6 pb-8 pt-10 md:px-12 md:pb-10 md:pt-12">
+      <div className="relative mx-auto flex min-h-screen max-w-[1600px] flex-col px-6 pb-8 pt-24 sm:pt-10 md:px-12 md:pb-10 md:pt-12">
         {/* Top row: logo + nav (left), social (right) */}
         <div className="flex items-start justify-between">
           <div className="footer-top">
@@ -112,9 +112,10 @@ export default function Footer() {
             <a href="#projects" className="group mt-4 block">
               <div className="relative aspect-[16/10] w-full overflow-hidden bg-white/10">
                 <Image
-                  src="/images/crane-20.jpg"
+                  src="/images/crane-6.jpg"
                   alt="FC Sumber 1002 — KPC Tanjung Bara"
                   fill
+                  quality={80}
                   sizes="(max-width: 768px) 100vw, 384px"
                   className="object-cover transition-transform duration-[1.2s] ease-out group-hover:scale-105"
                 />
@@ -137,7 +138,7 @@ export default function Footer() {
         </div>
 
         {/* Bottom meta bar */}
-        <div className="mt-8 flex items-end justify-between text-xs uppercase tracking-[0.15em] text-white/70 md:mt-10">
+        <div className="mt-8 flex flex-col gap-2 text-xs uppercase sm:flex-row sm:items-end sm:justify-between tracking-[0.15em] text-white/70 md:mt-10">
           <span>&copy; 2024—{new Date().getFullYear()}</span>
           <span>No. Reg. 1871885 · IUJP · Sangatta, Kaltim</span>
         </div>

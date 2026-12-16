@@ -68,7 +68,7 @@ export default function ServicesPage() {
       {/* Permits & legality — on a soft coloured band */}
       <div className="relative">
         <div className="bmp-grad-warm pointer-events-none absolute inset-0" />
-        <div className="permits relative mx-auto max-w-[1600px] px-6 pb-32 pt-24 md:px-12 md:pb-48 md:pt-32">
+        <div className="permits relative mx-auto max-w-[1600px] px-6 pb-20 pt-16 md:px-12 md:pb-48 md:pt-32">
         <h2 className="font-display text-2xl font-medium tracking-tight md:text-4xl">
           Perizinan &amp; <span className="italic text-bmp-red">Legalitas</span>
         </h2>

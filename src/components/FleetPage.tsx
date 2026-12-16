@@ -73,7 +73,7 @@ export default function FleetPage() {
       {fleet.map((unit, i) => (
         <div
           key={unit.name}
-          className="reveal-block mx-auto mt-24 grid max-w-[1600px] grid-cols-1 gap-12 px-6 md:mt-36 md:grid-cols-2 md:gap-16 md:px-12"
+          className="reveal-block mx-auto mt-16 grid max-w-[1600px] grid-cols-1 gap-12 px-6 md:mt-36 md:grid-cols-2 md:gap-16 md:px-12"
         >
           {/* Image */}
           <div className={`reveal ${i % 2 === 1 ? "md:order-2" : ""}`}>
@@ -82,7 +82,8 @@ export default function FleetPage() {
                 src={unit.image}
                 alt={`${unit.name} — ${unit.caption}`}
                 fill
-                sizes="(max-width: 768px) 100vw, 50vw"
+                quality={80}
+                sizes="(max-width: 768px) 220vw, 115vw"
                 className="object-cover"
               />
             </div>
@@ -103,12 +104,12 @@ export default function FleetPage() {
               {unit.specs.map((spec) => (
                 <div
                   key={spec.label}
-                  className="flex items-baseline justify-between gap-6 border-b border-black/10 py-4"
+                  className="flex flex-col gap-1 border-b border-black/10 py-4 sm:flex-row sm:items-baseline sm:justify-between sm:gap-6"
                 >
                   <dt className="shrink-0 text-sm uppercase tracking-[0.1em] text-ink-soft">
                     {spec.label}
                   </dt>
-                  <dd className="text-right text-base text-ink">{spec.value}</dd>
+                  <dd className="text-base text-ink sm:text-right">{spec.value}</dd>
                 </div>
               ))}
             </dl>
@@ -117,7 +118,7 @@ export default function FleetPage() {
       ))}
 
       {/* KPC context */}
-      <div className="reveal-block mx-auto mt-32 max-w-[1600px] px-6 pb-32 md:mt-48 md:px-12 md:pb-48">
+      <div className="reveal-block mx-auto mt-20 max-w-[1600px] px-6 pb-20 md:mt-48 md:px-12 md:pb-48">
         <div className="reveal grid grid-cols-1 gap-12 md:grid-cols-12 md:gap-8">
           <h2 className="col-span-1 font-display text-2xl font-medium leading-snug tracking-tight md:col-span-5 md:text-4xl">
             Konteks operasional — Kawasan <span className="italic text-bmp-red">KPC</span>.

@@ -13,12 +13,16 @@ const photos = [
     src: "/images/crane-11.jpg",
     alt: "Operasional Floating Crane di perairan KPC",
     caption: null as string | null,
+    // The crane sits right of centre; shift the crop so it stays in frame.
+    position: "65% center",
   },
   {
     src: "/images/crane-12.jpg",
     alt: "Kawasan terminal batubara KPC Tanjung Bara",
     caption:
       "Salah satu terminal ekspor batubara tersibuk di dunia — kapasitas angkut melebihi 38 juta ton per tahun.",
+    // The main crane sits on the left; shift the crop so it stays in frame.
+    position: "25% center",
   },
   {
     src: "/images/crane-13.jpg",
@@ -113,7 +117,7 @@ export default function Philosophy() {
     <section
       id="philosophy"
       ref={sectionRef}
-      className="relative px-6 py-32 md:px-12 md:py-56"
+      className="relative px-6 py-20 md:px-12 md:py-56"
     >
       {/* Faint flowing pattern (no gradient on content sections) */}
       <FlowPattern
@@ -144,7 +148,7 @@ export default function Philosophy() {
         </div>
       </div>
 
-      <div className="philosophy-stats mt-36 flex flex-col gap-12 md:mt-56 md:mb-24 md:flex-row md:flex-nowrap md:justify-between md:gap-8">
+      <div className="philosophy-stats mt-20 flex flex-col gap-12 md:mt-56 md:mb-24 md:flex-row md:flex-nowrap md:justify-between md:gap-8">
         {[
           { number: 2, suffix: " Unit", label: "Floating Crane Aktif" },
           { number: 3754110, suffix: " MT", label: "Total Muatan Dibongkar" },
@@ -175,7 +179,7 @@ export default function Philosophy() {
       </div>
 
       {/* Three-photo band — caption overlaid on the middle tile with a frosted box */}
-      <div className="philosophy-band mt-28 grid grid-cols-1 items-start gap-10 sm:grid-cols-3 md:mt-40">
+      <div className="philosophy-band mt-16 grid grid-cols-1 items-start gap-10 sm:grid-cols-3 md:mt-40">
         {photos.map((photo, i) => (
           <figure
             key={photo.src}
@@ -187,8 +191,10 @@ export default function Philosophy() {
                 src={photo.src}
                 alt={photo.alt}
                 fill
-                sizes="(max-width: 640px) 100vw, 33vw"
+                quality={80}
+                sizes="(max-width: 640px) 270vw, 120vw"
                 className="object-cover"
+                style={{ objectPosition: "position" in photo ? photo.position : "center" }}
               />
             </div>
 

@@ -146,7 +146,8 @@ export default function AboutPage() {
                   src={src}
                   alt="Armada & operasional PT Bintang Meranti Persada"
                   fill
-                  sizes="(max-width: 768px) 50vw, 33vw"
+                  quality={80}
+                  sizes="(max-width: 768px) 160vw, 95vw"
                   className="object-cover"
                 />
               </div>
@@ -178,7 +179,7 @@ export default function AboutPage() {
       </div>
 
       {/* ───────────── Statement band — big quote on blue ───────────── */}
-      <div className="reveal-block relative left-1/2 mt-32 w-screen -translate-x-1/2 overflow-hidden bg-haven-blue py-28 text-white md:mt-48 md:py-44">
+      <div className="reveal-block relative left-1/2 mt-20 w-screen -translate-x-1/2 overflow-hidden bg-haven-blue py-20 text-white md:mt-48 md:py-44">
         <FlowPattern
           variant="cream"
           opacity={0.1}
@@ -205,7 +206,7 @@ export default function AboutPage() {
       </div>
 
       {/* ───────────── No compromise — 3 images horizontal + mission ───────────── */}
-      <div className="reveal-block mx-auto mt-32 max-w-[1600px] px-6 md:mt-48 md:px-12">
+      <div className="reveal-block mx-auto mt-20 max-w-[1600px] px-6 md:mt-48 md:px-12">
         <div className="grid grid-cols-1 gap-12 md:grid-cols-12 md:gap-8">
           <h2 className="reveal col-span-1 font-display text-3xl font-medium leading-[1.1] tracking-tight md:col-span-5 md:text-5xl">
             Tanpa kompromi pada <span className="italic text-bmp-red">keselamatan</span>.
@@ -228,7 +229,8 @@ export default function AboutPage() {
                   src={src}
                   alt="Operasional Floating Crane — KPC Tanjung Bara"
                   fill
-                  sizes="(max-width: 640px) 100vw, 33vw"
+                  quality={80}
+                  sizes="(max-width: 640px) 200vw, 70vw"
                   className="object-cover"
                 />
               </div>
@@ -260,7 +262,7 @@ export default function AboutPage() {
       </div>
 
       {/* ───────────── Timeline — coloured full-bleed band ───────────── */}
-      <div className="reveal-block relative left-1/2 mt-32 w-screen -translate-x-1/2 overflow-hidden md:mt-48">
+      <div className="reveal-block relative left-1/2 mt-20 w-screen -translate-x-1/2 overflow-hidden md:mt-48">
         {/* Faint flowing pattern (no gradient on content sections) */}
         <FlowPattern
           variant="blue"
@@ -269,7 +271,7 @@ export default function AboutPage() {
           className="absolute inset-0"
         />
 
-        <div className="relative mx-auto max-w-[1600px] px-6 py-28 md:px-12 md:py-40">
+        <div className="relative mx-auto max-w-[1600px] px-6 py-20 md:px-12 md:py-40">
           <h2 className="reveal font-display text-3xl font-medium tracking-tight text-ink md:text-5xl">
             Perjalanan <span className="italic text-bmp-red">kami</span>.
           </h2>
@@ -314,7 +316,7 @@ export default function AboutPage() {
       </div>
 
       {/* ───────────── Strengths grid ───────────── */}
-      <div className="reveal-block mx-auto mt-32 max-w-[1600px] px-6 md:mt-48 md:px-12">
+      <div className="reveal-block mx-auto mt-20 max-w-[1600px] px-6 md:mt-48 md:px-12">
         <h2 className="reveal font-display text-3xl font-medium tracking-tight md:text-5xl">
           Keunggulan &amp; <span className="italic text-bmp-red">kompetensi</span>.
         </h2>
@@ -333,7 +335,7 @@ export default function AboutPage() {
       </div>
 
       {/* ───────────── Identity table ───────────── */}
-      <div className="reveal-block mx-auto mt-32 max-w-[1600px] px-6 pb-32 md:mt-48 md:px-12 md:pb-48">
+      <div className="reveal-block mx-auto mt-20 max-w-[1600px] px-6 pb-20 md:mt-48 md:px-12 md:pb-48">
         <h2 className="reveal font-display text-3xl font-medium tracking-tight md:text-5xl">
           Identitas <span className="italic text-bmp-red">perusahaan</span>.
         </h2>

@@ -16,6 +16,8 @@ body {
   color: var(--foreground);
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
+  /* Guard against any element pushing the page wider than the screen on mobile. */
+  overflow-x: clip;
 }
 
 /* Prevent flash of un-animated content for GSAP-controlled elements */

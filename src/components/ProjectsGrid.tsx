@@ -121,7 +121,7 @@ export default function ProjectsGrid() {
     <section
       id="projects"
       ref={sectionRef}
-      className="mx-auto max-w-[1600px] px-6 py-24 md:px-12 md:py-36"
+      className="mx-auto max-w-[1600px] px-6 py-16 md:px-12 md:py-36"
     >
       <div className="grid grid-cols-1 gap-12 md:grid-cols-2 md:gap-16">
         {/* Left column — heading, description, spec list */}
@@ -140,10 +140,10 @@ export default function ProjectsGrid() {
             {specs.map((row) => (
               <div
                 key={row.label}
-                className="spec-row flex items-baseline justify-between border-b border-black/10 py-4 first:border-t"
+                className="spec-row flex items-baseline justify-between gap-4 border-b border-black/10 py-4 first:border-t"
               >
                 <span className="text-base text-ink">{row.label}</span>
-                <span className="text-base text-ink-soft">{row.detail}</span>
+                <span className="text-right text-base text-ink-soft">{row.detail}</span>
               </div>
             ))}
           </div>
@@ -165,7 +165,8 @@ export default function ProjectsGrid() {
                 src={unit.image}
                 alt={unit.caption}
                 fill
-                sizes="(max-width: 768px) 100vw, 50vw"
+                quality={80}
+                sizes="(max-width: 768px) 220vw, 115vw"
                 className={`object-cover transition-opacity duration-[900ms] ease-out ${
                   i === active ? "opacity-100" : "opacity-0"
                 }`}

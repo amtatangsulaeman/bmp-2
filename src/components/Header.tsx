@@ -19,6 +19,8 @@ export default function Header() {
   const menuWrapRef = useRef<HTMLDivElement>(null);
   const [open, setOpen] = useState(false);
   const [overFooter, setOverFooter] = useState(false);
+  // Phones: once scrolled, the header becomes a solid bar so it never sits see-through over content.
+  const [scrolled, setScrolled] = useState(false);
   const openRef = useRef(open);
   openRef.current = open;
 
@@ -45,6 +47,8 @@ export default function Header() {
         ease: "power3.out",
         stagger: 0.08,
         delay: 0.2,
+        // Drop the leftover transform: it would become the containing block of the mobile menu panel.
+        clearProps: "transform",
       });
     }, headerRef);
 
@@ -60,6 +64,18 @@ export default function Header() {
     const onScroll = () => {
       const y = window.scrollY;
       const goingDown = y > lastY;
+      setScrolled(y > 8);
+
+      // Phones keep the logo visible: the header is a compact solid bar there.
+      if (window.innerWidth < 640) {
+        if (hidden) {
+          gsap.to(fadeEls, { y: 0, autoAlpha: 1, duration: 0.3, ease: "power3.out" });
+          hidden = false;
+        }
+        lastY = y;
+        if (footer) setOverFooter(footer.getBoundingClientRect().top <= 72);
+        return;
+      }
 
       if (y <= 8 && hidden) {
         gsap.to(fadeEls, { y: 0, autoAlpha: 1, duration: 0.5, ease: "power3.out" });
@@ -152,11 +168,19 @@ export default function Header() {
       ref={headerRef}
       className="fixed top-0 left-0 z-50 w-full"
     >
-      <div className="mx-auto flex max-w-[1600px] items-start justify-between px-6 py-6 md:px-12">
+      <div className={`relative mx-auto flex max-w-[1600px] items-center justify-between gap-3 px-4 py-3 transition-colors duration-300 sm:items-start ${
+          scrolled || open
+            ? overFooter
+              ? "max-sm:bg-haven-blue"
+              : "max-sm:bg-white/90 max-sm:shadow-sm max-sm:backdrop-blur-md"
+            : ""
+        } sm:bg-transparent sm:gap-6 sm:px-6 sm:py-6 md:px-12`}>
         {/* Logo */}
         <a
           href="#"
-          className="header-item header-fade mt-1 block"
+          className={`header-item header-fade block shrink-0 sm:mt-1 ${
+            scrolled && overFooter ? "max-sm:rounded-md max-sm:bg-white max-sm:px-2 max-sm:py-1" : ""
+          }`}
           aria-label="PT Bintang Meranti Persada"
         >
           <Image
@@ -165,7 +189,7 @@ export default function Header() {
             width={2456}
             height={439}
             priority
-            className="h-8 w-auto md:h-9"
+            className="h-7 w-auto sm:h-8 md:h-9"
           />
         </a>
 
@@ -173,7 +197,7 @@ export default function Header() {
         <div
           ref={menuWrapRef}
           data-menu-open={open}
-          className="menu-pill-grow header-item relative w-full max-w-[460px]"
+          className="menu-pill-grow header-item flex-none max-sm:static sm:relative sm:min-w-0 sm:flex-1 sm:max-w-[460px]"
           onMouseEnter={handleMenuEnter}
           onMouseLeave={handleMenuLeave}
         >
@@ -181,14 +205,14 @@ export default function Header() {
             type="button"
             onClick={() => setOpen((v) => !v)}
             aria-expanded={open}
-            className={`group flex w-full items-center justify-between px-6 py-4 text-base font-medium transition-colors duration-300 ${
+            className={`group flex w-full items-center justify-between gap-4 px-4 py-3 text-base sm:px-6 sm:py-4 font-medium transition-colors duration-300 ${
               open
                 ? overFooter
-                  ? "rounded-t-md bg-white text-ink"
-                  : "rounded-t-md bg-haven-blue text-white"
+                  ? "rounded-md bg-white text-ink sm:rounded-b-none"
+                  : "rounded-md bg-haven-blue text-white sm:rounded-b-none"
                 : overFooter
                   ? "rounded-md bg-white text-ink backdrop-blur-md hover:bg-white/90"
-                  : "rounded-md bg-white/50 text-ink backdrop-blur-md hover:bg-haven-blue hover:text-white"
+                  : "rounded-md bg-white/90 text-ink backdrop-blur-md hover:bg-haven-blue hover:text-white sm:bg-white/50"
             }`}
           >
             <span>Menu</span>
@@ -209,7 +233,7 @@ export default function Header() {
           <div
             ref={panelRef}
             style={{ display: "none" }}
-            className={`absolute left-0 right-0 top-full -mt-px overflow-hidden rounded-b-md ${
+            className={`absolute left-0 right-0 top-full -mt-px overflow-hidden rounded-b-md max-sm:inset-x-4 max-sm:top-[calc(100%+8px)] max-sm:mt-0 max-sm:max-h-[calc(100svh-84px)] max-sm:overflow-y-auto max-sm:rounded-md max-sm:shadow-xl ${
               overFooter ? "bg-white text-ink" : "bg-haven-blue text-white"
             }`}
           >
@@ -219,7 +243,7 @@ export default function Header() {
                   key={item.label}
                   href={item.href}
                   onClick={() => setOpen(false)}
-                  className={`menu-item group/item flex items-center border-b py-5 text-2xl font-normal ${
+                  className={`menu-item group/item flex items-center border-b py-4 text-xl font-normal sm:py-5 sm:text-2xl ${
                     overFooter ? "border-black/10" : "border-white/15"
                   }`}
                 >
@@ -258,7 +282,7 @@ export default function Header() {
         {/* Let's Talk */}
         <a
           href="/contact"
-          className="header-item header-fade mt-1 whitespace-nowrap text-base font-medium text-ink transition-colors duration-300 hover:text-haven-blue"
+          className="header-item header-fade mt-1 hidden whitespace-nowrap text-base sm:block font-medium text-ink transition-colors duration-300 hover:text-haven-blue"
         >
           Let&apos;s Talk
         </a>
