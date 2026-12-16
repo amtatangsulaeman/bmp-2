@@ -179,7 +179,7 @@ export default function Header() {
         <a
           href="#"
           className={`header-item header-fade block shrink-0 sm:mt-1 ${
-            scrolled && overFooter ? "max-sm:rounded-md max-sm:bg-white max-sm:px-2 max-sm:py-1" : ""
+            scrolled && overFooter ? "max-sm:brightness-0 max-sm:invert" : ""
           }`}
           aria-label="PT Bintang Meranti Persada"
         >
